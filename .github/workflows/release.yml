@@ -67,7 +67,10 @@ jobs:
       id: publish
       uses: Kira-NT/mc-publish@v3
       with:
-        modrinth-id: simple-multiverse-portals
+        # The project's permanent id, not its slug. The slug was
+        # simple-multiverse-portals when 1.0.1 and 1.1.0 were published and is
+        # portals-plugin now; the old slug no longer resolves, the id always does.
+        modrinth-id: IJ3neZCW
         modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
         files: ${{ steps.jar.outputs.jar_path }}
         name: Portals ${{ steps.version.outputs.version }}
