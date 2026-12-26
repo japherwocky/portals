@@ -1,7 +1,7 @@
 name: Portals
 main: me.japherwocky.portals.Portals
-api-version: 1.20
-version: 1.0.0
+api-version: '26.2'
+version: '${project.version}'
 description: Create custom portals to any world or dimension
 author: japherwocky
 website: https://github.com/japherwocky/portals

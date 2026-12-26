@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-**Portals** is a Minecraft Paper/Spigot server plugin that allows server administrators to create custom portal types that link to any world or dimension. Players can build custom portal frames using configurable materials (obsidian, cobblestone, etc.) that activate and teleport them to configured destination worlds.
+**Portals** is a Minecraft Paper server plugin that allows server administrators to create custom portal types that link to any world or dimension. Players can build custom portal frames using configurable materials (obsidian, cobblestone, etc.) that activate and teleport them to configured destination worlds.
 
 ## Technology Stack
 
@@ -14,14 +14,15 @@
 - **Java** 25 (Temurin)
 
 ### Server Platform
-- **Paper** (1.21.11-R0.1-SNAPSHOT) - Pre-release/snapshot version
-- **Spigot** - Also supported (API version 1.20)
-- **Minecraft Version**: ~1.21.11 (inferred from Paper version)
+- **Paper** - built against `paper-api` `26.2.build.123-stable`; both descriptors declare `api-version: '26.2'`
+- **Minecraft versions**: listed for 26.2, 26.3 and 26.4.1 (`game-versions` in `.github/workflows/release.yml`). 1.1.0 has run on Paper 26.3 and been boot-tested on Paper 26.4.1; 26.4 is untested
+- **Why 26.2**: Paper loads a plugin that declares an older API version than the server and refuses one that declares a newer one, so building against 26.2 is what lets one jar load on all three. Do not raise it without dropping the older versions from the list
+- **Spigot** - not tested. `plugin.yml` is still shipped, but Paper reads `paper-plugin.yml` when both are in the jar
 
 ### Dependencies
 | Dependency | Version | Purpose |
 |------------|---------|---------|
-| Paper API | 1.21.11-R0.1-SNAPSHOT | Minecraft server API |
+| Paper API | 26.2.build.123-stable | Minecraft server API |
 | ProtocolLib | 5.4.0 | Packet manipulation for portal rendering |
 | Lombok | 1.18.40 | Code generation (annotations) |
 | Metrics (bStats) | Built-in | Anonymous usage statistics |
@@ -60,7 +61,7 @@ src/main/resources/
 ### Plugin Metadata
 - **Plugin ID**: `Portals`
 - **Main Class**: `me.japherwocky.portals.Portals`
-- **Version**: 1.0.0
+- **Version**: `revision` in `pom.xml` (1.1.1), filtered into both descriptors as `${project.version}`; the release workflow overrides it from the release tag
 
 ### Dependencies (from paper-plugin.yml)
 - **Required**: ProtocolLib
@@ -81,7 +82,7 @@ Portal types are defined as YAML files in `./plugins/Portals/Portals/` with opti
 1. **Typo in class name**: `PortalsDebbuger` (double 'b') - used extensively throughout 53+ locations in the codebase
 
 ### Version Mismatches
-1. **Paper Snapshot**: Uses `1.21.11-R0.1-SNAPSHOT` which is a pre-release version - may break without notice
+1. **Modrinth listing is manual**: the `game-versions` list in `release.yml` is not derived from anything. Nothing fails when it drifts; an owner on an unlisted Minecraft version is just told the plugin does not support it. Add a version only after the plugin has run on it
 
 ### Architectural Decisions
 1. **Uber-Jar Build**: Uses Maven Shade to bundle all dependencies into a single JAR
@@ -95,7 +96,7 @@ Portal types are defined as YAML files in `./plugins/Portals/Portals/` with opti
 # Using Maven directly
 mvn clean package
 
-# The built JAR will be in target/portals-1.0.0.jar
+# The built JAR will be in target/portals-<version>.jar (currently portals-1.1.1.jar)
 ```
 
 ## CI/CD

@@ -16,6 +16,12 @@ public class InfoCommand extends PortalsCommand {
 	public void execute(CommandSender sender, String[] args) {
 		
 		if (PortalsSettings.showPortalsToPlayers) {
+			// The portal browser is an inventory GUI, so only a player can open it.
+			// The console (and command blocks, RCON) get the version line instead.
+			if (!(sender instanceof Player)) {
+				sender.sendMessage("§7[§cPortals§7] Version "+ Portals.getInstance().getDescription().getVersion()+" §7- the portal browser only opens for players in game.");
+				return;
+			}
 			Portals.getCreatePortalManager().handle((Player) sender);
 		} else {
 			sender.sendMessage("§7[§cPortals§7] Version "+ Portals.getInstance().getDescription().getVersion());

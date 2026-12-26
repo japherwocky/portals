@@ -67,7 +67,10 @@ jobs:
       id: publish
       uses: Kira-NT/mc-publish@v3
       with:
-        modrinth-id: simple-multiverse-portals
+        # The project's permanent id, not its slug. The slug was
+        # simple-multiverse-portals when 1.0.1 and 1.1.0 were published and is
+        # portals-plugin now; the old slug no longer resolves, the id always does.
+        modrinth-id: IJ3neZCW
         modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
         files: ${{ steps.jar.outputs.jar_path }}
         name: Portals ${{ steps.version.outputs.version }}
@@ -75,10 +78,16 @@ jobs:
         version-type: release
         changelog: ${{ github.event.release.body }}
         loaders: paper
-        # Keep in sync with the Minecraft/Paper version the plugin targets.
-        # Nothing fails loudly when this drifts - releases just won't show for newer MC versions.
+        # The Minecraft versions this jar is listed for on Modrinth. 26.2 is the API
+        # the jar is built against (pom.xml, paper-plugin.yml); 26.3 and 26.4.1 are
+        # Paper servers it has run on. Add a newer version only once the plugin has
+        # actually run on it - 26.4 is deliberately absent, nobody has run it there.
+        # Nothing fails loudly when this drifts - an owner on an unlisted version
+        # is just told the plugin does not support it.
         game-versions: |
           26.2
+          26.3
+          26.4.1
 
     - name: Write publish summary
       # Skipped automatically if the publish step failed.
