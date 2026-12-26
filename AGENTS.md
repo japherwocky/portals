@@ -61,7 +61,7 @@ src/main/resources/
 ### Plugin Metadata
 - **Plugin ID**: `Portals`
 - **Main Class**: `me.japherwocky.portals.Portals`
-- **Version**: `revision` in `pom.xml` (1.1.0), filtered into both descriptors as `${project.version}`; the release workflow overrides it from the release tag
+- **Version**: `revision` in `pom.xml` (1.1.1), filtered into both descriptors as `${project.version}`; the release workflow overrides it from the release tag
 
 ### Dependencies (from paper-plugin.yml)
 - **Required**: ProtocolLib
@@ -96,7 +96,7 @@ Portal types are defined as YAML files in `./plugins/Portals/Portals/` with opti
 # Using Maven directly
 mvn clean package
 
-# The built JAR will be in target/portals-<version>.jar (currently portals-1.1.0.jar)
+# The built JAR will be in target/portals-<version>.jar (currently portals-1.1.1.jar)
 ```
 
 ## CI/CD
