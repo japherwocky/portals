@@ -45,7 +45,8 @@ Worlds:
 
 ## Compatibility
 
-- **Paper 26.2+** and **Java 25+**
+- **Paper 26.2, 26.3 and 26.4.1** and **Java 25+**. Built against the 26.2
+  API; run on 26.3 and boot-tested on 26.4.1. Minecraft 26.4 is untested.
 - Still requires ProtocolLib
 - No config changes required; new behaviour is opt-in via `World.Create`
 

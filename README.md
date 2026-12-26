@@ -1,6 +1,6 @@
 # Portals
 
-A Minecraft Paper/Spigot plugin for creating custom portals that link to any world or dimension.
+A Minecraft Paper plugin for creating custom portals that link to any world or dimension.
 
 ## Features
 
@@ -10,6 +10,19 @@ A Minecraft Paper/Spigot plugin for creating custom portals that link to any wor
 - Custom ignition items
 - Entity transformation support
 - Exit portal generation
+
+## Requirements
+
+- Paper 26.2, 26.3 or 26.4.1
+- Java 25 or newer
+- [ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/), in a build that supports your server's Minecraft version
+
+The jar is built against the Paper 26.2 API, which is what lets one jar load
+on all three: Paper accepts a plugin built for an older API than the server
+and refuses one built for a newer one. Version 1.1.0 has run on Paper 26.3.
+On Paper 26.4.1 it has been boot-tested (it loads, creates its world and finds
+its saved portals) but nobody has played on it there yet. Minecraft 26.4 and
+Spigot have not been tried.
 
 ## Building
 

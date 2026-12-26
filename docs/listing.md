@@ -38,9 +38,14 @@ plugins, and custom item plugins.
 
 ## Requirements
 
-- Paper (or Spigot) 26.2 or newer
+- Paper 26.2, 26.3 or 26.4.1
 - Java 25 or newer
-- [ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/)
+- [ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/), in a build that supports your Minecraft version
+
+The jar is built against the Paper 26.2 API. It has run on Paper 26.3, and on
+26.4.1 it has been boot-tested: it loads, creates its world and finds its
+saved portals, though nobody has played on it there yet. Minecraft 26.4 and
+Spigot have not been tried.
 
 ## Setup
 
